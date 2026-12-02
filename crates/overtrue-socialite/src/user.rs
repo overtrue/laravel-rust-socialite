@@ -26,7 +26,9 @@ pub struct MappedUser {
 /// Returns [`Error::ProviderApi`] when `errcode` is present and non-zero, or
 /// [`Error::MissingField`] when `openid` is absent.
 pub fn map_wechat_profile(body: &Value) -> Result<MappedUser, Error> {
-    if let Some(code) = body.get("errcode").and_then(Value::as_i64) && code != 0 {
+    if let Some(code) = body.get("errcode").and_then(Value::as_i64)
+        && code != 0
+    {
         let message = body
             .get("errmsg")
             .and_then(Value::as_str)
