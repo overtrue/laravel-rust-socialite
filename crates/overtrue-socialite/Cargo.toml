@@ -1,0 +1,17 @@
+[package]
+name = "overtrue-socialite"
+description = "Framework-agnostic OAuth helpers and user mapping for Overtrue Socialite drivers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
