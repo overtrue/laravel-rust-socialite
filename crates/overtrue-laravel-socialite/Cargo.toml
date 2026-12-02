@@ -1,0 +1,21 @@
+[package]
+name = "overtrue-laravel-socialite"
+description = "Laravel Rust integration for Overtrue Socialite: service provider, config, and registration helpers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+name = "overtrue_laravel_socialite"
+
+[dependencies]
+laravel-rust = { workspace = true }
+overtrue-socialite = { path = "../overtrue-socialite" }
+overtrue-socialite-wechat = { path = "../overtrue-socialite-wechat" }
+
+[dev-dependencies]
+laravel-rust = { workspace = true }
+serde_json = { workspace = true }
