@@ -1,6 +1,6 @@
 # overtrue / Laravel Rust Socialite
 
-Community Socialite drivers for [Laravel Rust](https://laravel.com/rust) (`laravel-rust` **0.1.x**). This workspace adds **WeChat** website and open-platform login on top of the official [`laravel::auth::social`](https://laravel.com/rust/docs/social-login) stack (`social::Driver`, `app.social().extend(...)`). It does **not** replace Google, GitHub, or Microsoft, does **not** register autodiscovery, and does **not** ship PHP-style facades—use `Inject<T>` in application code. The WeChat driver follows the behavior of [overtrue/socialite](https://github.com/overtrue/socialite) 4.x [`WeChat.php`](https://github.com/overtrue/socialite/blob/master/src/Providers/WeChat.php).
+Community Socialite drivers for [Laravel Rust](https://laravel.com/rust) (`laravel-rust` **0.7.0**). This workspace adds **WeChat** website and open-platform login on top of the official [`laravel::auth::social`](https://laravel.com/rust/docs/social-login) stack (`social::Driver`, `app.social().extend(...)`). It does **not** replace Google, GitHub, or Microsoft, does **not** register autodiscovery, and does **not** ship PHP-style facades—use `Inject<T>` in application code. The WeChat driver follows the behavior of [overtrue/socialite](https://github.com/overtrue/socialite) 4.x [`WeChat.php`](https://github.com/overtrue/socialite/blob/master/src/Providers/WeChat.php).
 
 ## Crates
 
@@ -14,10 +14,10 @@ Future drivers (e.g. Douyin, Weibo) should be **sibling crates** under `crates/`
 
 ## Install
 
-Rust **≥ 1.99** (matching `laravel-rust` 0.1.4). Pin the framework:
+Rust **≥ 1.99** (matching `laravel-rust` 0.7.0). Pin the framework:
 
 ```toml
-laravel-rust = { version = "=0.1.4", default-features = false }
+laravel-rust = { version = "=0.7.0", default-features = false }
 ```
 
 Add this workspace (git until published to crates.io):
@@ -130,7 +130,7 @@ Package integration tests live under `crates/overtrue-laravel-socialite/tests/` 
 
 ## Constraints & stability
 
-- **Version lock:** `laravel-rust = "=0.1.4"`. Social login APIs will change during 0.1; expect breaking upgrades.
+- **Version lock:** `laravel-rust = "=0.7.0"`. Social login APIs may change across pre-1.0 releases; expect breaking upgrades.
 - **Not on crates.io** in this phase—depend on git refs.
 - **WeChat vs RFC 6749:** Official social login always (a) sends `client_id` and PKCE on authorize, (b) **POST**s `grant_type`, `code_verifier`, etc. to `token_url`, and (c) deserializes only standard token fields—**not** WeChat's `openid`. Real WeChat token exchange uses **GET** with `appid`/`secret`. Until `laravel-rust` adds provider-specific token/exchange hooks, treat production WeChat OAuth as **blocked upstream**; this repo ships a correct `Driver::user` profile fetch and documents workarounds (`OpenIdBridge`, test `id_token`).
 - **openid bridge:** `WeChatDriver::openid_bridge()` + `record_wechat_token_response` for code that can observe raw token JSON. Prefer an upstream fix that passes token extras into `Tokens`.
@@ -144,7 +144,7 @@ Package integration tests live under `crates/overtrue-laravel-socialite/tests/` 
 | `social login needs a session` | Routes outside `web` | Register redirect/callback in `routing.web(...)` |
 | `WeChat login needs openid` | Token response not bridged | Use `OpenIdBridge` or test with `social::fake()` |
 | WeChat rejects authorize URL | Missing `appid` | `wechat_pending_redirect` or `.with([("appid", ...)])` |
-| `compile error` on `laravel` | Wrong crate | Use **`laravel-rust`** 0.1.4 (lib name `laravel`), not crates.io `laravel` 0.1.4 CLI helper |
+| `compile error` on `laravel` | Wrong crate | Use **`laravel-rust`** 0.7.0 (lib name `laravel`), not crates.io `laravel` CLI helper |
 
 ## License
 
