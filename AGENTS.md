@@ -17,7 +17,7 @@ When adding a driver: create `crates/overtrue-socialite-<name>/`, implement `Dri
 ## Hard rules
 
 1. Crate prefix **`overtrue-`**, never `laravel-rust-*` or bare `laravel-*`.
-2. Depend on **`laravel-rust = "=0.1.4"`**, `default-features = false`, extra features only if required.
+2. Depend on **`laravel-rust = "=0.7.0"`**, `default-features = false`, extra features only if required.
 3. No autodiscovery: apps use `with_providers(OvertrueSocialiteServiceProvider)`.
 4. No facades; document `Inject<T>`.
 5. Do not reimplement Google / GitHub / Microsoft.
@@ -28,7 +28,7 @@ When adding a driver: create `crates/overtrue-socialite-<name>/`, implement `Dri
 ## WeChat-specific
 
 - Modeled on overtrue/socialite `WeChat.php` (scopes, URLs, userinfo mapping).
-- **Framework gaps (0.1.4):** POST+PKCE token exchange vs WeChat GET; `openid` dropped from token JSON. Document in README; use `OpenIdBridge` / `social::fake()` in tests—not a second login pipeline.
+- **Framework gaps (0.7.0):** POST+PKCE token exchange vs WeChat GET; `openid` dropped from token JSON. Document in README; use `OpenIdBridge` / `social::fake()` in tests—not a second login pipeline.
 
 ## PR expectations
 

@@ -34,7 +34,7 @@ pub struct AuthorizeOptions {
 /// Builds the WeChat authorization URL, including the `#wechat_redirect` fragment.
 ///
 /// Host frameworks may add their own query parameters on redirect; see the workspace README for
-/// how this maps onto Laravel Rust `0.1.x` social login.
+/// how this maps onto Laravel Rust `0.7.0` social login.
 pub fn build_authorize_url(options: &AuthorizeOptions) -> Result<String, Error> {
     let path = match options.mode {
         ScopeMode::Website if options.scopes.iter().any(|s| s == "snsapi_login") => "qrconnect",

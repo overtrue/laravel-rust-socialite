@@ -7,7 +7,7 @@ use serde_json::Value;
 
 /// Stores `openid` values keyed by access token between token exchange and [`super::WeChatDriver::user`].
 ///
-/// Laravel Rust `0.1.x` does not surface WeChat's `openid` field from the token response.
+/// Laravel Rust `0.7.0` does not surface WeChat's `openid` field from the token response.
 /// Until the framework forwards provider-specific token fields, call [`record_wechat_token_response`]
 /// from application code that can see the raw token JSON (see workspace README).
 #[derive(Debug, Default, Clone)]
@@ -67,7 +67,7 @@ pub fn resolve_openid(tokens: &Tokens<'_>, bridge: &OpenIdBridge) -> Result<Stri
 
     Err(Error::Provider(
         "WeChat login needs `openid` from the token response. \
-         laravel-rust 0.1.x does not forward provider-specific token fields yet; \
+         laravel-rust 0.7.0 does not forward provider-specific token fields yet; \
          use OpenIdBridge (documented in overtrue-laravel-socialite) or an upstream framework fix."
             .to_owned(),
     ))

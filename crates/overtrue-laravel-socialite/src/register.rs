@@ -16,7 +16,7 @@ pub fn extend_wechat(app: &mut Registrar) {
         });
 }
 
-/// Extra authorize parameters recommended for WeChat on Laravel Rust `0.1.x`.
+/// Extra authorize parameters recommended for WeChat on Laravel Rust `0.7.0`.
 ///
 /// Laravel always sends `client_id`; WeChat expects `appid`. Passing the same value under both
 /// names keeps redirects compatible with most WeChat deployments.
