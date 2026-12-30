@@ -1,16 +1,17 @@
 [package]
 name = "overtrue-socialite-wechat"
-description = "WeChat website and open-platform login driver for Laravel Rust social login."
+description = "Experimental WeChat driver for Laravel Rust. Live token exchange requires framework support."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+readme.workspace = true
 repository.workspace = true
 authors.workspace = true
 
 [dependencies]
 laravel-rust = { workspace = true }
-overtrue-socialite = { path = "../overtrue-socialite" }
+overtrue-socialite = { version = "0.1.0", path = "../overtrue-socialite" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 base64 = { workspace = true }

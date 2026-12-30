@@ -2,6 +2,9 @@
 
 Community Socialite drivers for [Laravel Rust](https://laravel.com/rust) (`laravel-rust` **0.7.0**). This workspace adds **WeChat** website and open-platform login on top of the official [`laravel::auth::social`](https://laravel.com/rust/docs/social-login) stack (`social::Driver`, `app.social().extend(...)`). It does **not** replace Google, GitHub, or Microsoft, does **not** register autodiscovery, and does **not** ship PHP-style facades—use `Inject<T>` in application code. The WeChat driver follows the behavior of [overtrue/socialite](https://github.com/overtrue/socialite) 4.x [`WeChat.php`](https://github.com/overtrue/socialite/blob/master/src/Providers/WeChat.php).
 
+> **WeChat compatibility in 0.1.0**
+> Live WeChat sign-in is blocked on Laravel Rust 0.7.0. Its built-in exchange uses POST with PKCE and drops `openid` from the token response. WeChat expects a GET with `appid` and `secret`, and profile lookup requires `openid`. You can use the URL helpers, user mapping, driver registration and fake login tests today. The example callback below depends on a compatible exchange. A passing fake login does not verify live sign-in.
+
 ## Crates
 
 | Crate | Role |
@@ -20,17 +23,18 @@ Rust **≥ 1.99** (matching `laravel-rust` 0.7.0). Pin the framework:
 laravel-rust = { version = "=0.7.0", default-features = false }
 ```
 
-Add this workspace (git until published to crates.io):
+Install the Laravel integration from crates.io. It includes the WeChat driver.
 
 ```toml
-overtrue-laravel-socialite = { git = "https://github.com/overtrue/laravel-rust-socialite" }
-overtrue-socialite-wechat = { git = "https://github.com/overtrue/laravel-rust-socialite" }
+overtrue-laravel-socialite = "0.1"
 ```
+
+For standalone OAuth helpers, use `cargo add overtrue-socialite@0.1`. For direct driver integration, use `cargo add overtrue-socialite-wechat@0.1`.
 
 Register the provider in `src/app.rs` (no autodiscovery):
 
 ```rust
-use laravel::Application;
+use laravel::foundation::{Application, ApplicationBuilder};
 use overtrue_laravel_socialite::OvertrueSocialiteServiceProvider;
 
 pub fn configure() -> ApplicationBuilder {
@@ -93,7 +97,9 @@ WeChat expects `appid` and `#wechat_redirect` on authorize URLs. Laravel Rust al
 ```rust
 use laravel::auth::social;
 use laravel::config::Config;
-use overtrue_laravel_socialite::{wechat_pending_redirect, WeChatConfig};
+use laravel::container::Inject;
+use laravel::http::Redirect;
+use overtrue_laravel_socialite::wechat_pending_redirect;
 
 async fn redirect(config: Inject<Config>) -> laravel::Result<Redirect> {
   let client_id = config.social.client("wechat").unwrap().client_id.clone();
@@ -131,7 +137,6 @@ Package integration tests live under `crates/overtrue-laravel-socialite/tests/` 
 ## Constraints & stability
 
 - **Version lock:** `laravel-rust = "=0.7.0"`. Social login APIs may change across pre-1.0 releases; expect breaking upgrades.
-- **Not on crates.io** in this phase—depend on git refs.
 - **WeChat vs RFC 6749:** Official social login always (a) sends `client_id` and PKCE on authorize, (b) **POST**s `grant_type`, `code_verifier`, etc. to `token_url`, and (c) deserializes only standard token fields—**not** WeChat's `openid`. Real WeChat token exchange uses **GET** with `appid`/`secret`. Until `laravel-rust` adds provider-specific token/exchange hooks, treat production WeChat OAuth as **blocked upstream**; this repo ships a correct `Driver::user` profile fetch and documents workarounds (`OpenIdBridge`, test `id_token`).
 - **openid bridge:** `WeChatDriver::openid_bridge()` + `record_wechat_token_response` for code that can observe raw token JSON. Prefer an upstream fix that passes token extras into `Tokens`.
 
@@ -148,4 +153,4 @@ Package integration tests live under `crates/overtrue-laravel-socialite/tests/` 
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/overtrue/laravel-rust-socialite/blob/main/LICENSE).

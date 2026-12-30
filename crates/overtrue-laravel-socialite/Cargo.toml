@@ -5,6 +5,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+readme.workspace = true
 repository.workspace = true
 authors.workspace = true
 
@@ -13,8 +14,8 @@ name = "overtrue_laravel_socialite"
 
 [dependencies]
 laravel-rust = { workspace = true }
-overtrue-socialite = { path = "../overtrue-socialite" }
-overtrue-socialite-wechat = { path = "../overtrue-socialite-wechat" }
+overtrue-socialite = { version = "0.1.0", path = "../overtrue-socialite" }
+overtrue-socialite-wechat = { version = "0.1.0", path = "../overtrue-socialite-wechat" }
 
 [dev-dependencies]
 laravel-rust = { workspace = true }
